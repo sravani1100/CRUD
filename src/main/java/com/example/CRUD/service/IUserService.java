@@ -1,17 +1,18 @@
 package com.example.CRUD.service;
 
+import com.example.CRUD.exception.UserNotFoundException;
 import com.example.CRUD.modal.User;
-import com.example.CRUD.repository.IUserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
-@Service
 public interface IUserService {
 
-    Optional<User> addUser(User user);
+    User createUser(User user);
+    User getSingleUser(Long userId) throws UserNotFoundException;
     List<User> getAllUser();
+    User getUserByName(String name) throws UserNotFoundException;
+    User updateUserById(User user, Long userId) throws UserNotFoundException;
     void deleteById(Long userId);
 
 }

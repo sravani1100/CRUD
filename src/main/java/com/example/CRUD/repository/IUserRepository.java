@@ -10,9 +10,9 @@ import java.util.Optional;
 @Repository
 public interface IUserRepository extends JpaRepository<User, Long> {
 
-    List<User> getAllUser();
+    List<User> findAll();
     Optional<User> findUserById(Long userId);
     Optional<User> findUserByName(String name);
     User save(User user);
-    void delete(Long userId);
+    void deleteById(Long userId);
 }
